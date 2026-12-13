@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Tokens — variáveis de cor, tipografia, espaçamento e sombra.
+   Paleta inspirada na identidade visual da Kolares Eletricar:
+   azul-marinho, vermelho e branco.
+   ========================================================================== */
+
+:root {
+  /* Paleta da marca */
+  --navy-950: #12113a;
+  --navy-900: #17163f;
+  --navy-800: #201f5b; /* cor base da marca */
+  --navy-700: #2c2b78;
+  --navy-600: #3a3996;
+  --navy-200: #c9c8e4;
+  --navy-100: #e8e8f5;
+  --navy-050: #f4f4fb;
+
+  --red-800: #8f0a10;
+  --red-700: #b00b12;
+  --red-600: #c40c13;
+  --red-500: #e10613; /* cor de destaque da marca */
+  --red-200: #f6b9bd;
+  --red-100: #fde7e8;
+  --red-050: #fff5f5;
+
+  /* Neutros */
+  --white: #ffffff;
+  --ink-900: #111218;
+  --ink-700: #3b3f4c;
+  --ink-500: #5d6373;
+  --ink-400: #7c8293;
+  --line-300: #d3d7e2;
+  --line-200: #e3e6ee;
+  --line-100: #eef0f5;
+  --surface: #ffffff;
+  --surface-alt: #f7f8fb;
+  --bg: #f1f2f7;
+
+  /* Semânticos: disponibilidade e alertas */
+  --ok-700: #166534;
+  --ok-600: #1b7f3b;
+  --ok-100: #e3f4e8;
+  --warn-700: #8a5a00;
+  --warn-500: #e0a100;
+  --warn-100: #fff3cf;
+  --info-700: #201f5b;
+  --info-100: #e8e8f5;
+  --danger-700: #b00b12;
+  --danger-100: #fde7e8;
+
+  /* Tipografia */
+  --font-sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 0.72rem;
+  --text-sm: 0.82rem;
+  --text-base: 0.94rem;
+  --text-md: 1.05rem;
+  --text-lg: 1.3rem;
+  --text-xl: 1.65rem;
+  --text-2xl: 2.1rem;
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Formas */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(18, 17, 58, 0.06), 0 1px 3px rgba(18, 17, 58, 0.04);
+  --shadow-md: 0 6px 18px rgba(18, 17, 58, 0.1);
+  --shadow-lg: 0 18px 48px rgba(18, 17, 58, 0.24);
+
+  /* Layout */
+  --sidebar-w: 256px;
+  --topbar-h: 68px;
+
+  /* Camadas */
+  --z-topbar: 20;
+  --z-dropdown: 30;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  --transition: 150ms ease;
+}

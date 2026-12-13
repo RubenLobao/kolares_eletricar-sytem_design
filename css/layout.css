@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Layout — barra lateral, topo e área de conteúdo
+   ========================================================================== */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+  /* Permite animar o recolhimento da barra lateral em telas largas. */
+  transition: grid-template-columns 200ms ease;
+}
+
+/* ---- Barra lateral ---- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--navy-800);
+  color: var(--white);
+}
+
+.brand {
+  padding: var(--space-6) var(--space-5) 0;
+}
+
+.brand__car {
+  width: 150px;
+  height: 32px;
+  margin-bottom: var(--space-2);
+  color: var(--white);
+}
+
+.brand__name {
+  display: block;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.brand__tagline {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.brand__curve {
+  display: block;
+  width: calc(100% + var(--space-5));
+  height: 26px;
+  margin: var(--space-4) 0 0 calc(-1 * var(--space-5));
+}
+
+.nav {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 11px var(--space-3);
+  border-radius: var(--radius-md);
+  color: rgba(255, 255, 255, 0.84);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav__link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--white);
+}
+
+.nav__link.is-active {
+  background: var(--red-500);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(225, 6, 19, 0.32);
+}
+
+.sidebar__footer {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sidebar__footer .btn {
+  justify-self: start;
+}
+
+/* ---- Topo ---- */
+.app__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--topbar-h);
+  padding: var(--space-3) var(--space-6);
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--line-200);
+  backdrop-filter: blur(8px);
+}
+
+.topbar .topbar__menu {
+  /* Especificidade (0,2,0) para vencer .btn-icon de components.css, que é
+     carregado depois e tem a mesma especificidade da forma simples. O botão
+     fica visível em todas as larguras: em telas estreitas abre o painel
+     sobreposto; em telas largas, recolhe a barra lateral. */
+  display: inline-flex;
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--line-300);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--navy-800);
+}
+
+.user select {
+  max-width: 190px;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.user select:focus {
+  outline: none;
+}
+
+.user:focus-within {
+  border-color: var(--navy-600);
+  box-shadow: 0 0 0 3px rgba(32, 31, 91, 0.14);
+}
+
+/* ---- Conteúdo ---- */
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+}
+
+.content:focus {
+  outline: none;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.page-title {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--navy-800);
+}
+
+.page-sub {
+  margin-top: 4px;
+  color: var(--ink-500);
+}
+
+/* ---- Responsivo ---- */
+.nav-backdrop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(280px, 84vw);
+    transform: translateX(-100%);
+    transition: transform 200ms ease;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app.is-nav-open .sidebar {
+    transform: translateX(0);
+    /* O conteúdo começa abaixo da barra de topo, que fica acima do painel. */
+    padding-top: var(--topbar-h-real, var(--topbar-h));
+  }
+
+  .app.is-nav-open .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 22;
+    background: rgba(18, 17, 58, 0.5);
+  }
+
+  .app.is-nav-open .topbar {
+    /* Acima do fundo escuro (22) e do painel (25): o botão de menu
+       continua visível e clicável para fechar o menu. */
+    z-index: 26;
+  }
+
+  .topbar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .content {
+    padding: var(--space-5) var(--space-4) var(--space-8);
+  }
+}
+
+/* ---- Barra recolhível em telas largas ----
+   Abaixo de 960px o painel é sobreposto (regras acima). Acima disso, a barra
+   ocupa uma coluna própria e o mesmo botão a recolhe, liberando o conteúdo. */
+@media (min-width: 961px) {
+  .app.is-nav-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .app.is-nav-collapsed .sidebar {
+    /* overflow hidden zera o min-width automático do item de grid e evita
+       vazar conteúdo; visibility tira a barra do foco e dos leitores de tela. */
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .user select {
+    max-width: 130px;
+  }
+}

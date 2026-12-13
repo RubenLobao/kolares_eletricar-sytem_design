@@ -1,0 +1,10 @@
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Ambiente Python local (não faz parte do protótipo)
+.venv/
+
+# Dependências (o projeto não tem build, mas por segurança)
+node_modules/

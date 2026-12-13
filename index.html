@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolares Eletricar · Controle de estoque</title>
+  <meta name="description" content="Demonstração de controle de estoque para oficina de alternadores e motores de partida.">
+  <meta name="theme-color" content="#201f5b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23201f5b'/%3E%3Cpath d='M5 19c3 0 5-2 7-6 3-5 9-6 13-3' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M5 25h22' stroke='%23e10613' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="brand">
+        <svg class="brand__car" viewBox="0 0 220 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M6 40c10 0 16-5 26-16C50 6 104 2 142 13l18 6c26 3 44 11 54 21"/>
+          <path d="M48 31h84" stroke-width="3" opacity="0.85"/>
+        </svg>
+        <span class="brand__name">Kolares Eletricar</span>
+        <span class="brand__tagline">Alternador e Motor de Partida</span>
+        <svg class="brand__curve" viewBox="0 0 256 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 14C70 28 170 20 256 2v6C170 28 70 36 0 24Z" fill="#e10613"/>
+        </svg>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Seções do sistema"></nav>
+
+      <div class="sidebar__footer">
+        <p>Demonstração com dados fictícios. Os registros ficam salvos neste navegador.</p>
+        <button type="button" class="btn btn--on-dark btn--sm" data-action="restaurar-exemplo">Restaurar exemplo</button>
+      </div>
+    </aside>
+
+    <div class="nav-backdrop" data-action="fechar-menu"></div>
+
+    <div class="app__body">
+      <header class="topbar">
+        <button type="button" class="btn-icon topbar__menu" data-action="alternar-menu" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">
+          <span data-icone="menu"></span>
+        </button>
+
+        <div class="search" id="busca">
+          <label class="sr-only" for="busca-global">Buscar item por código, veículo, aplicação ou etiqueta</label>
+          <span class="search__icon"><span data-icone="busca"></span></span>
+          <input
+            id="busca-global"
+            class="search__input"
+            type="search"
+            placeholder="Buscar por código, veículo, aplicação ou etiqueta…"
+            autocomplete="off"
+            data-input="busca-global"
+            aria-expanded="false"
+            aria-controls="busca-resultados"
+          >
+          <div class="search__results" id="busca-resultados" hidden></div>
+        </div>
+
+        <div class="topbar__right">
+          <label class="user">
+            <span class="sr-only">Usuário ativo</span>
+            <span data-icone="usuario"></span>
+            <select id="usuario" data-change="trocar-usuario"></select>
+          </label>
+          <button type="button" class="btn btn--primary" data-action="abrir-registrar">
+            <span data-icone="mais"></span>
+            <span>Registrar</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="conteudo" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root" hidden></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Núcleo -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/format.js"></script>
+  <!-- Dados de exemplo -->
+  <script src="js/data/catalogo.js"></script>
+  <script src="js/data/estoque.js"></script>
+  <script src="js/data/movimentacoes.js"></script>
+  <script src="js/data/seguranca.js"></script>
+  <script src="js/data/seed.js"></script>
+  <!-- Regras, estado e navegação -->
+  <script src="js/core/domain.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/router.js"></script>
+  <script src="js/core/events.js"></script>
+  <!-- Interface -->
+  <script src="js/ui/components.js"></script>
+  <script src="js/ui/search.js"></script>
+  <script src="js/ui/ficha.js"></script>
+  <script src="js/ui/registrar.js"></script>
+  <script src="js/ui/acoes.js"></script>
+  <script src="js/ui/pages/painel.js"></script>
+  <script src="js/ui/pages/prontos.js"></script>
+  <script src="js/ui/pages/pecas.js"></script>
+  <script src="js/ui/pages/carcacas.js"></script>
+  <script src="js/ui/pages/bancada.js"></script>
+  <script src="js/ui/pages/movimentacoes.js"></script>
+  <script src="js/ui/pages/seguranca.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
