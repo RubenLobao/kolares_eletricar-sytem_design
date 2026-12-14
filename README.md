@@ -1,5 +1,7 @@
 # Kolares Eletricar — Sistema de Gestão (protótipo)
 
+> **Demonstração no ar:** <https://rubenlobao.github.io/kolares_eletricar-sytem_design/>
+
 Protótipo **demonstrativo** de um sistema de gestão de estoque para oficina de
 **alternadores e motores de partida** — identidade visual e fluxos inspirados
 na oficina Kolares Eletricar.
